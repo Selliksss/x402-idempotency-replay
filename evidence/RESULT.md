@@ -67,6 +67,25 @@ endpoint**, and the thing that prevents a double charge is the conflict refusal,
 result. `#3848`'s author reached the same shape from the spec side and called it "a real design gap,
 not a claim".
 
+## Two clarifications from the thread
+
+Both came from `minia2auk`, who re-derived the chain reading independently before adding them. They
+are recorded here because they close a real ambiguity in the rows above, not because they change
+the result.
+
+1. **The 409 body says "already used for a different request", and the HTTP URL and body were
+   byte-identical between `attempt-1` and `re-sign-same-id`.** The fingerprint the seller compares
+   includes the signed payment payload, so "different request" there means a different
+   **authorization**, not a modified HTTP request. Read plainly, the row would otherwise suggest a
+   caller that changed its body, and it did not.
+2. **The 409 arrives on the fresh-signature arm, not on the retry arm.** So on this seller the field
+   behaves as a duplicate-id lock rather than as response recovery: `re-sign-same-id` is refused
+   before settlement, while `replay-same-id` gets the same 402 as `replay-fresh-id` because the spent
+   proof answers first. A client with a flaky signer that re-signs the same intent cannot reuse the
+   id; it gets 409 and has to mint a new one or query settlement state first. Recovery of a lost
+   response therefore comes from the chain (`authorizationState(payer, nonce)` true means paid, body
+   lost) or from local storage, not from the seller's cache.
+
 ## What this does not establish
 
 - **One seller, one resource, one price, one wallet.** Not a rate, and not a claim about sellers in
