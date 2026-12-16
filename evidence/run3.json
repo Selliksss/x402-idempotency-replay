@@ -1,0 +1,650 @@
+{
+  "target": "https://api.vapinetwork.ai/x402/decode",
+  "wallet": "0x0Db528aD7FB80b3FdBCF0A1a64a267DD7A99c0E0",
+  "pay_to": "0x6B7B3cb62a2D7d232Bf5e0D030676bfb4F9Ba4E5",
+  "arms": [
+    {
+      "step": "attempt-1",
+      "note": "first use of the id",
+      "http_status": 200,
+      "settled": true,
+      "tx": "0x5bfc9c350fd9a0db90bf13df580e084d6e1f3bc0392cf8d9adf02b54abd1cdb8",
+      "receipt": {
+        "success": true,
+        "payer": "0x0Db528aD7FB80b3FdBCF0A1a64a267DD7A99c0E0",
+        "transaction": "0x5bfc9c350fd9a0db90bf13df580e084d6e1f3bc0392cf8d9adf02b54abd1cdb8",
+        "network": "eip155:8453"
+      },
+      "body": {
+        "standard": "eip3009_transfer_with_authorization",
+        "primaryType": "TransferWithAuthorization",
+        "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "verifyingContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "chainId": 8453,
+        "spenderOrRecipient": "0x6B7B3cb62a2D7d232Bf5e0D030676bfb4F9Ba4E5",
+        "owner": "0x0Db528aD7FB80b3FdBCF0A1a64a267DD7A99c0E0",
+        "amountAtomic": "1000",
+        "amountFormatted": "0.001",
+        "amountSymbol": "USDC",
+        "validity": {
+          "notBefore": null,
+          "validBefore": "2100-01-01T00:00:00.000Z",
+          "deadline": null,
+          "expiration": null
+        },
+        "nonce": "0x9f7f9b4cb38919a7f9c00cc7754c4f6b84e2e6814bc4050f8fabac48a7e1f4f8",
+        "signer": null,
+        "warnings": []
+      },
+      "payment_id": "lev_0b1cfb7b68da4e659a1b9b7fc414eb73",
+      "nonce": "0xf0e7f2653d202094d47b1ceeb3b6969c31455ba74afd7480cb4047b781b9804f"
+    },
+    {
+      "step": "replay-same-id",
+      "note": "SAME bytes, SAME id - the retry the documentation describes",
+      "http_status": 402,
+      "settled": false,
+      "tx": null,
+      "receipt": null,
+      "body": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://api.vapinetwork.ai/x402/decode",
+          "description": "Decode what an EVM payment authorization actually authorizes before signing.",
+          "mimeType": "application/json",
+          "serviceName": "vAPI x402 decoder"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x6B7B3cb62a2D7d232Bf5e0D030676bfb4F9Ba4E5",
+            "maxTimeoutSeconds": 120,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "POST",
+                "bodyType": "json",
+                "body": {
+                  "typedData": "{\"domain\":{},\"types\":{\"X\":[]},\"primaryType\":\"X\",\"message\":{}}"
+                }
+              },
+              "output": {
+                "type": "json"
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "POST"
+                      ]
+                    },
+                    "bodyType": {
+                      "type": "string",
+                      "enum": [
+                        "json"
+                      ]
+                    },
+                    "body": {
+                      "type": "object",
+                      "properties": {
+                        "typedData": {
+                          "type": "string",
+                          "description": "JSON string of the EIP-712 typed data"
+                        },
+                        "signature": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "typedData"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method",
+                    "bodyType",
+                    "body"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "json"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "standard": {
+                          "type": "string"
+                        },
+                        "primaryType": {
+                          "type": "string"
+                        },
+                        "token": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "verifyingContract": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "chainId": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "spenderOrRecipient": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "owner": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "amountAtomic": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "amountFormatted": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "amountSymbol": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "validity": {
+                          "type": "object"
+                        },
+                        "nonce": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "signer": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "required": [
+                        "standard",
+                        "primaryType",
+                        "token",
+                        "verifyingContract",
+                        "chainId",
+                        "spenderOrRecipient",
+                        "owner",
+                        "amountAtomic",
+                        "amountFormatted",
+                        "amountSymbol",
+                        "validity",
+                        "nonce",
+                        "signer",
+                        "warnings"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "input"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "builder-code": {
+            "info": {
+              "a": "vapi"
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,32}$",
+                  "description": "App builder code"
+                },
+                "w": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,32}$",
+                  "description": "Wallet builder code"
+                },
+                "s": {
+                  "type": "array",
+                  "maxItems": 11,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{1,32}$"
+                  },
+                  "description": "Service builder codes"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "payment-identifier": {
+            "info": {
+              "required": false
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "required": {
+                  "type": "boolean"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 16,
+                  "maxLength": 128,
+                  "pattern": "^[a-zA-Z0-9_-]+$"
+                }
+              },
+              "required": [
+                "required"
+              ]
+            }
+          }
+        }
+      },
+      "payment_id": "lev_0b1cfb7b68da4e659a1b9b7fc414eb73",
+      "nonce": "0xf0e7f2653d202094d47b1ceeb3b6969c31455ba74afd7480cb4047b781b9804f",
+      "reuses": "attempt-1 payload"
+    },
+    {
+      "step": "replay-fresh-id",
+      "note": "SAME bytes, FRESH id - separates the proof from the id",
+      "http_status": 402,
+      "settled": false,
+      "tx": null,
+      "receipt": null,
+      "body": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://api.vapinetwork.ai/x402/decode",
+          "description": "Decode what an EVM payment authorization actually authorizes before signing.",
+          "mimeType": "application/json",
+          "serviceName": "vAPI x402 decoder"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "5000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x6B7B3cb62a2D7d232Bf5e0D030676bfb4F9Ba4E5",
+            "maxTimeoutSeconds": 120,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "POST",
+                "bodyType": "json",
+                "body": {
+                  "typedData": "{\"domain\":{},\"types\":{\"X\":[]},\"primaryType\":\"X\",\"message\":{}}"
+                }
+              },
+              "output": {
+                "type": "json"
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "POST"
+                      ]
+                    },
+                    "bodyType": {
+                      "type": "string",
+                      "enum": [
+                        "json"
+                      ]
+                    },
+                    "body": {
+                      "type": "object",
+                      "properties": {
+                        "typedData": {
+                          "type": "string",
+                          "description": "JSON string of the EIP-712 typed data"
+                        },
+                        "signature": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "typedData"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method",
+                    "bodyType",
+                    "body"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "json"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "standard": {
+                          "type": "string"
+                        },
+                        "primaryType": {
+                          "type": "string"
+                        },
+                        "token": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "verifyingContract": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "chainId": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "spenderOrRecipient": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "owner": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "amountAtomic": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "amountFormatted": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "amountSymbol": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "validity": {
+                          "type": "object"
+                        },
+                        "nonce": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "signer": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "required": [
+                        "standard",
+                        "primaryType",
+                        "token",
+                        "verifyingContract",
+                        "chainId",
+                        "spenderOrRecipient",
+                        "owner",
+                        "amountAtomic",
+                        "amountFormatted",
+                        "amountSymbol",
+                        "validity",
+                        "nonce",
+                        "signer",
+                        "warnings"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "input"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "builder-code": {
+            "info": {
+              "a": "vapi"
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,32}$",
+                  "description": "App builder code"
+                },
+                "w": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,32}$",
+                  "description": "Wallet builder code"
+                },
+                "s": {
+                  "type": "array",
+                  "maxItems": 11,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{1,32}$"
+                  },
+                  "description": "Service builder codes"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "payment-identifier": {
+            "info": {
+              "required": false
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "required": {
+                  "type": "boolean"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 16,
+                  "maxLength": 128,
+                  "pattern": "^[a-zA-Z0-9_-]+$"
+                }
+              },
+              "required": [
+                "required"
+              ]
+            }
+          }
+        }
+      },
+      "payment_id": "lev_81c14bca0f69415894c5a2bffab9eb39",
+      "nonce": "0xf0e7f2653d202094d47b1ceeb3b6969c31455ba74afd7480cb4047b781b9804f",
+      "reuses": "attempt-1 payload"
+    },
+    {
+      "step": "re-sign-same-id",
+      "note": "SAME id, FRESH signature - a different payment payload",
+      "http_status": 409,
+      "settled": false,
+      "tx": null,
+      "receipt": null,
+      "body": {
+        "error": {
+          "code": "payment_identifier_conflict",
+          "message": "Payment identifier was already used for a different request."
+        }
+      },
+      "payment_id": "lev_0b1cfb7b68da4e659a1b9b7fc414eb73",
+      "nonce": "0xaca7c1b5626f73a61f28b9ff674be65672c51938731ecb69bf8da8e2ad47fae4"
+    },
+    {
+      "step": "control",
+      "note": "DIFFERENT id - must settle",
+      "http_status": 200,
+      "settled": true,
+      "tx": "0x0b2821880ed75fa091542bb209bb319809acd5c3e39a4d133bcc01ed56441f61",
+      "receipt": {
+        "success": true,
+        "payer": "0x0Db528aD7FB80b3FdBCF0A1a64a267DD7A99c0E0",
+        "transaction": "0x0b2821880ed75fa091542bb209bb319809acd5c3e39a4d133bcc01ed56441f61",
+        "network": "eip155:8453"
+      },
+      "body": {
+        "standard": "eip3009_transfer_with_authorization",
+        "primaryType": "TransferWithAuthorization",
+        "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "verifyingContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "chainId": 8453,
+        "spenderOrRecipient": "0x6B7B3cb62a2D7d232Bf5e0D030676bfb4F9Ba4E5",
+        "owner": "0x0Db528aD7FB80b3FdBCF0A1a64a267DD7A99c0E0",
+        "amountAtomic": "1000",
+        "amountFormatted": "0.001",
+        "amountSymbol": "USDC",
+        "validity": {
+          "notBefore": null,
+          "validBefore": "2100-01-01T00:00:00.000Z",
+          "deadline": null,
+          "expiration": null
+        },
+        "nonce": "0x9f7f9b4cb38919a7f9c00cc7754c4f6b84e2e6814bc4050f8fabac48a7e1f4f8",
+        "signer": null,
+        "warnings": []
+      },
+      "payment_id": "lev_279f85d10d90438fb8f045b93ab6f5f3",
+      "nonce": "0xbc9f5aa8e45ee3a04d310e0fba75d97d60113a7b299a3f9948cabcf674c25862"
+    }
+  ],
+  "reading": {
+    "control_settled": true,
+    "settled_arms": [
+      "attempt-1",
+      "control"
+    ],
+    "charged_arms": 2,
+    "replay_same_id_status": 402,
+    "replay_fresh_id_status": 402,
+    "disambiguation": {
+      "same_status": true,
+      "reading": "both replays answered the same way, so the answer is about the payment proof and not about the id lookup. The same-id 402 is therefore not evidence about the id."
+    },
+    "conclusion": "no retry settled. A second attempt was answered without a second charge."
+  }
+}
