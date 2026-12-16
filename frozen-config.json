@@ -1,0 +1,67 @@
+{
+  "run": "x402 payment-identifier enforcement, disambiguation",
+  "frozen_at": "2026-12-16",
+  "why": "The first pass left one question open: on a verbatim replay of a settled authorization, the endpoint answered 402. A consumed EIP-3009 nonce would also produce 402, so the observation did not separate 'the id lookup did not fire' from 'the payment proof was rejected'. This freeze covers the arms that separate them.",
+
+  "target": {
+    "url_sha256": "fda9986cd192426c480daf7b6998f4422b6659deef0adbe094b6933bb07d8e4a",
+    "network": "eip155:8453",
+    "scheme": "exact",
+    "asset": "USDC on Base",
+    "price_atomic": "5000"
+  },
+
+  "frozen_before_first_measured_call": true,
+  "arms": [
+    {
+      "name": "settle",
+      "sends": "fresh signature, payment id X",
+      "purpose": "establishes a settled purchase to retry against",
+      "expected": "HTTP 200, one USDC transfer, one authorization consumed"
+    },
+    {
+      "name": "replay-same-id",
+      "sends": "the same signed bytes, payment id X",
+      "purpose": "the documented retry shape",
+      "expected": "HTTP 402 with a fresh accepts[], no payment-response header, no second transfer"
+    },
+    {
+      "name": "replay-fresh-id",
+      "sends": "the same signed bytes, payment id Z (never used before)",
+      "purpose": "THE DISAMBIGUATION. Same consumed proof, a different id. If this also returns 402, then 402 is what a consumed proof produces regardless of the id, and the 402 in replay-same-id says nothing about the id lookup.",
+      "expected": "HTTP 402, no second transfer. This is the arm that decides how replay-same-id may be read."
+    },
+    {
+      "name": "re-sign-same-id",
+      "sends": "a fresh signature, payment id X",
+      "purpose": "the other retry shape: a different payment payload, the same logical purchase",
+      "expected": "a refusal that is not a fresh challenge, no second transfer"
+    },
+    {
+      "name": "control",
+      "sends": "a fresh signature, payment id Y (never used before)",
+      "purpose": "must settle, or nothing above can be concluded",
+      "expected": "HTTP 200, one USDC transfer"
+    }
+  ],
+
+  "what_counts_as_pass": {
+    "no_second_charge": "the number of USDC transfers out of the wallet equals the number of arms that returned a settlement receipt, counted on chain",
+    "id_is_read": "at least one arm that reuses id X without settling comes back with a refusal that names the id, not with a fresh 402 challenge",
+    "disambiguation_resolved": "replay-fresh-id and replay-same-id are compared directly: if their statuses match, the 402 is attributable to the proof and not to the id"
+  },
+
+  "what_counts_as_fail": {
+    "second_charge": "any USDC transfer out of the wallet beyond the settling arms",
+    "invalid": "the control does not settle; the run then proves nothing and is reported as invalid rather than negative"
+  },
+
+  "oracle": "USDC Transfer logs on Base filtered by from = the wallet, and AuthorizationUsed logs filtered the same way, read over a block window that covers the run. The responses are not the evidence; the chain is.",
+  "method_note": "All paid requests go through the SDK's own fetch wrapper. A hand-built request was the cause of a false reading earlier in this work and is not used.",
+
+  "limits_frozen_in_advance": [
+    "one seller, one resource, one price, one wallet: not a rate and not a claim about sellers in general",
+    "the retry shapes that are reachable are limited, because a settled authorization is single-use on chain",
+    "this measures one seller's handling of a repeated id. What an agent does on receiving a 402 for a payment it already made is a separate measurement and is not attempted here"
+  ]
+}
